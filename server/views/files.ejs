@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+<div class="admin-topbar"><h2>🗂️ File Manager</h2></div>
+<p style="font-size:12px;">Current directory: /uploads/<%= currentDir %></p>
+
+<div class="window">
+  <div class="titlebar">New Folder</div>
+  <div class="body">
+    <form method="POST" action="/admin/files/mkdir" style="display:flex;gap:8px;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="dir" value="<%= currentDir %>">
+      <input type="text" name="name" placeholder="new-folder-name" required>
+      <button type="submit" class="btn">+ Create Folder</button>
+    </form>
+  </div>
+</div>
+
+<div class="window">
+  <div class="titlebar">Contents</div>
+  <div class="body">
+    <table>
+      <tr><th>Name</th><th>Type</th><th>Size</th><th>Actions</th></tr>
+      <% if (currentDir) { %>
+      <tr><td colspan="4"><a href="/admin/files?dir=<%= encodeURIComponent(currentDir.split('/').slice(0,-1).join('/')) %>">.. (up)</a></td></tr>
+      <% } %>
+      <% entries.forEach(function(e){ %>
+      <tr>
+        <td><% if (e.isDir) { %><a href="/admin/files?dir=<%= encodeURIComponent((currentDir ? currentDir + '/' : '') + e.name) %>">📁 <%= e.name %></a><% } else { %>📄 <a href="/uploads/<%= (currentDir ? currentDir + '/' : '') + e.name %>" target="_blank"><%= e.name %></a><% } %></td>
+        <td><%= e.isDir ? 'Folder' : 'File' %></td>
+        <td><%= e.size !== null ? (e.size/1024).toFixed(1) + ' KB' : '—' %></td>
+        <td style="white-space:nowrap;">
+          <form method="POST" action="/admin/files/rename" style="display:inline-flex;gap:4px;">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="dir" value="<%= currentDir %>">
+            <input type="hidden" name="oldName" value="<%= e.name %>">
+            <input type="text" name="newName" placeholder="new name" style="width:110px;font-size:11px;">
+            <button type="submit" class="btn">Rename</button>
+          </form>
+          <form method="POST" action="/admin/files/delete" style="display:inline;" data-confirm="Delete this?">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input type="hidden" name="dir" value="<%= currentDir %>">
+            <input type="hidden" name="name" value="<%= e.name %>">
+            <button type="submit" class="btn danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </table>
+    <p style="font-size:11px;opacity:0.75;margin-top:8px;">To upload new files, use the <a href="/admin/media">Media Library</a> — uploads land in this same folder tree.</p>
+  </div>
+</div>
+<%- include('partials/footer') %>

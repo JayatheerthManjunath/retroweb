@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<div class="admin-topbar"><h2>💬 Comment Moderation</h2></div>
+<p style="font-size:12px;">Filter: <a href="/admin/comments?status=pending">Pending</a> · <a href="/admin/comments?status=approved">Approved</a> · <a href="/admin/comments?status=rejected">Rejected</a> · <a href="/admin/comments?status=spam">Spam</a></p>
+<div class="window">
+  <div class="titlebar"><%= status %> comments (<%= comments.length %>)</div>
+  <div class="body">
+    <% if (!comments.length) { %><p>Nothing here.</p><% } %>
+    <% comments.forEach(function(c){ %>
+    <div style="border-bottom:1px dashed #999;padding:8px 0;">
+      <p><strong><%= c.author_name %></strong> <span style="font-size:11px;opacity:0.7;">(<%= c.author_email || 'no email' %>, <%= c.ip_address || 'no ip' %>) on post <em><%= c.post_slug %></em> — <%= c.created_at %></p>
+      <p><%= c.body %></p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <form method="POST" action="/admin/comments/<%= c.id %>/approve"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn">✅ Approve</button></form>
+        <form method="POST" action="/admin/comments/<%= c.id %>/reject"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn">🚫 Reject</button></form>
+        <form method="POST" action="/admin/comments/<%= c.id %>/spam"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn">⚠ Spam</button></form>
+        <form method="POST" action="/admin/comments/<%= c.id %>/pin"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn"><%= c.pinned ? '📌 Unpin' : '📌 Pin' %></button></form>
+        <form method="POST" action="/admin/comments/<%= c.id %>/ban-author" data-confirm="Ban this commenter's email/IP?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn danger">🔨 Ban Author</button></form>
+        <form method="POST" action="/admin/comments/<%= c.id %>/delete" data-confirm="Delete this comment?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn danger">🗑 Delete</button></form>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,23 @@
+/* THEME: CRT — classic green/amber phosphor terminal look */
+[data-theme="crt"]{
+  --bg:#000800;
+  --bg-image: repeating-linear-gradient(180deg, rgba(0,255,100,0.03) 0, rgba(0,255,100,0.03) 2px, transparent 2px, transparent 4px);
+  --fg:#33ff66;
+  --panel-bg:#001a08;
+  --panel-border:#33ff66;
+  --heading-color:#66ffb3;
+  --link-color:#9fffcf;
+  --link-visited:#33cc88;
+  --link-hover:#ffffff;
+  --accent:#33ff66;
+  --accent2:#00cc55;
+  --window-title-bg: linear-gradient(90deg,#003311,#005522);
+  --window-title-fg:#ccffdd;
+  --marquee-bg:#001100;
+  --button-face:#0a2c14;
+  --scanline-opacity:0.25;
+  --font-body:'Lucida Console','Courier New',monospace;
+  --font-heading:'Courier New',monospace;
+  --font-mono:'Lucida Console','Courier New',monospace;
+}
+[data-theme="crt"] .main-nav a{ color:#cfffe0; }

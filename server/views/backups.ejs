@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+<div class="admin-topbar"><h2>💾 Backups</h2></div>
+<div class="window">
+  <div class="titlebar">Create Backup</div>
+  <div class="body">
+    <form method="POST" action="/admin/backups/create" data-loading-label="Backing up…">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit" class="btn primary">📦 Create Backup Now</button>
+    </form>
+    <p style="font-size:11px;opacity:0.75;margin-top:8px;">Uses SQLite's native backup API for a safe, consistent snapshot. Schedule this via a cron job hitting this endpoint (with a real admin session/cookie) for automatic daily backups — see the documentation.</p>
+  </div>
+</div>
+<div class="window">
+  <div class="titlebar">Existing Backups (<%= backups.length %>)</div>
+  <div class="body">
+    <table>
+      <tr><th>File</th><th>Size</th><th>Created</th><th>Actions</th></tr>
+      <% backups.forEach(function(b){ %>
+      <tr>
+        <td><%= b.name %></td>
+        <td><%= (b.size/1024).toFixed(1) %> KB</td>
+        <td style="font-family:var(--font-mono);font-size:11px;"><%= b.created %></td>
+        <td style="white-space:nowrap;">
+          <a class="btn" href="/admin/backups/<%= b.name %>/download">⬇ Download</a>
+          <form method="POST" action="/admin/backups/<%= b.name %>/restore" style="display:inline;" data-confirm="Restore this backup? Current data will be snapshotted first, but this will overwrite live data.">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="btn danger">♻ Restore</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </table>
+  </div>
+</div>
+<%- include('partials/footer') %>

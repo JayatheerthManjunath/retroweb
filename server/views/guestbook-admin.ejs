@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+<div class="admin-topbar"><h2>📖 Guestbook Moderation</h2></div>
+<p style="font-size:12px;">Filter: <a href="/admin/guestbook?status=pending">Pending</a> · <a href="/admin/guestbook?status=approved">Approved</a> · <a href="/admin/guestbook?status=spam">Spam</a></p>
+<form method="GET" action="/admin/guestbook" style="display:flex;gap:8px;margin:10px 0;">
+  <input type="search" name="q" placeholder="Search entries…" value="<%= q %>">
+  <button type="submit" class="btn">🔎 Search</button>
+</form>
+<div class="window">
+  <div class="titlebar"><%= status %> entries (<%= entries.length %>)</div>
+  <div class="body">
+    <form method="POST" action="/admin/guestbook/bulk" data-confirm="Apply bulk action to selected entries?">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <table id="gb-table">
+        <tr><th><input type="checkbox" data-select-all="#gb-table"></th><th>Name</th><th>Message</th><th>Date</th><th>Actions</th></tr>
+        <% entries.forEach(function(g){ %>
+        <tr>
+          <td><input type="checkbox" name="ids" value="<%= g.id %>"></td>
+          <td><%= g.name %></td>
+          <td><%= g.message %></td>
+          <td style="font-family:var(--font-mono);font-size:11px;"><%= g.created_at %></td>
+          <td style="white-space:nowrap;">
+            <button type="submit" formaction="/admin/guestbook/<%= g.id %>/approve" class="btn">✅</button>
+            <button type="submit" formaction="/admin/guestbook/<%= g.id %>/spam" class="btn">⚠</button>
+            <button type="submit" formaction="/admin/guestbook/<%= g.id %>/ban" class="btn danger">🔨</button>
+            <button type="submit" formaction="/admin/guestbook/<%= g.id %>/delete" class="btn danger">🗑</button>
+          </td>
+        </tr>
+        <% }) %>
+      </table>
+      <div style="margin-top:8px;display:flex;gap:6px;align-items:center;">
+        <span style="font-size:12px;">Bulk action:</span>
+        <button type="submit" name="action" value="approve" class="btn">Approve Selected</button>
+        <button type="submit" name="action" value="spam" class="btn">Mark Spam</button>
+        <button type="submit" name="action" value="delete" class="btn danger">Delete Selected</button>
+      </div>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>

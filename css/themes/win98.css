@@ -1,0 +1,28 @@
+/* THEME: WIN98 — classic beige desktop, teal background */
+[data-theme="win98"]{
+  --bg:#008080;
+  --bg-image:none;
+  --fg:#000000;
+  --panel-bg:#c0c0c0;
+  --panel-border:#000000;
+  --heading-color:#000080;
+  --link-color:#0000ee;
+  --link-visited:#551a8b;
+  --link-hover:#ff0000;
+  --accent:#000080;
+  --accent2:#808080;
+  --window-title-bg: linear-gradient(90deg,#000080,#1084d0);
+  --window-title-fg:#ffffff;
+  --marquee-bg:#c0c0c0;
+  --button-face:#c0c0c0;
+  --scanline-opacity:0;
+  --font-body:Tahoma,Verdana,sans-serif;
+  --font-heading:Tahoma,sans-serif;
+  --font-mono:'Courier New',monospace;
+}
+[data-theme="win98"] body{ color:#000; }
+[data-theme="win98"] h1,[data-theme="win98"] h2,[data-theme="win98"] h3{ text-shadow:none; }
+[data-theme="win98"] .site-logo{ text-shadow:1px 1px 0 #fff; }
+[data-theme="win98"] .panel{ border-style:outset; }
+[data-theme="win98"] .card{ border-style:outset; color:#000; }
+[data-theme="win98"] .main-nav{ border-style:outset; }

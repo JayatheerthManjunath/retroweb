@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<div class="admin-topbar"><h2>🗑️ Trash</h2><a class="btn" href="/admin/posts">← Back to Posts</a></div>
+<div class="window">
+  <div class="titlebar">Deleted Posts (<%= posts.length %>)</div>
+  <div class="body">
+    <table>
+      <tr><th>Title</th><th>Deleted At</th><th>Actions</th></tr>
+      <% posts.forEach(function(p){ %>
+      <tr>
+        <td><%= p.title %></td>
+        <td style="font-family:var(--font-mono);font-size:11px;"><%= p.deleted_at %></td>
+        <td style="white-space:nowrap;">
+          <form method="POST" action="/admin/posts/<%= p.id %>/restore" style="display:inline;">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="btn">♻ Restore</button>
+          </form>
+          <% if (user.role === 'admin') { %>
+          <form method="POST" action="/admin/posts/<%= p.id %>/purge" style="display:inline;" data-confirm="Permanently delete this post? This cannot be undone.">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="btn danger">🗑 Purge Forever</button>
+          </form>
+          <% } %>
+        </td>
+      </tr>
+      <% }) %>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>

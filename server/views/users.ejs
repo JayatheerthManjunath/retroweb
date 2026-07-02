@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<div class="admin-topbar"><h2>👥 User Management</h2></div>
+
+<div class="window">
+  <div class="titlebar">Create New User</div>
+  <div class="body">
+    <form method="POST" action="/admin/users" data-loading-label="Creating…">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="grid grid-2">
+        <div><label for="username">Username</label><input type="text" id="username" name="username" required></div>
+        <div><label for="email">Email</label><input type="email" id="email" name="email"></div>
+        <div><label for="password">Password (min 12 chars)</label><input type="password" id="password" name="password" minlength="12" required></div>
+        <div><label for="role">Role</label>
+          <select id="role" name="role">
+            <% roles.forEach(function(r){ %><option value="<%= r %>"><%= r %></option><% }) %>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn primary">+ Create User</button>
+    </form>
+  </div>
+</div>
+
+<div class="window">
+  <div class="titlebar">All Users (<%= users.length %>)</div>
+  <div class="body">
+    <table>
+      <tr><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Failed Attempts</th><th>Actions</th></tr>
+      <% users.forEach(function(u){ %>
+      <tr>
+        <td><%= u.username %></td>
+        <td><%= u.email || '—' %></td>
+        <td>
+          <form method="POST" action="/admin/users/<%= u.id %>/role" style="display:flex;gap:4px;">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <select name="role">
+              <% roles.forEach(function(r){ %><option value="<%= r %>" <%= r===u.role?'selected':'' %>><%= r %></option><% }) %>
+            </select>
+            <button type="submit" class="btn">Set</button>
+          </form>
+        </td>
+        <td><span class="badge <%= u.is_active ? 'approved' : 'rejected' %>"><%= u.is_active ? 'active' : 'disabled' %></span>
+          <% if (u.locked_until && Number(u.locked_until) > Date.now()) { %><span class="badge pending">locked</span><% } %>
+        </td>
+        <td><%= u.failed_attempts %></td>
+        <td style="white-space:nowrap;">
+          <form method="POST" action="/admin/users/<%= u.id %>/toggle-active" style="display:inline;"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn"><%= u.is_active ? 'Disable' : 'Enable' %></button></form>
+          <form method="POST" action="/admin/users/<%= u.id %>/unlock" style="display:inline;"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn">Unlock</button></form>
+          <form method="POST" action="/admin/users/<%= u.id %>/delete" style="display:inline;" data-confirm="Delete this user permanently?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn danger">Delete</button></form>
+          <details style="display:inline-block;">
+            <summary class="btn" style="display:inline-block;">Reset Pwd</summary>
+            <form method="POST" action="/admin/users/<%= u.id %>/reset-password" style="margin-top:6px;">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="password" name="password" minlength="12" placeholder="New password (12+ chars)" required>
+              <button type="submit" class="btn">Set Password</button>
+            </form>
+          </details>
+        </td>
+      </tr>
+      <% }) %>
+    </table>
+  </div>
+</div>
+<%- include('partials/footer') %>

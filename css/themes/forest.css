@@ -1,0 +1,23 @@
+/* THEME: FOREST — earthy green/brown 90s nature homepage vibe */
+[data-theme="forest"]{
+  --bg:#0d1f0d;
+  --bg-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 40px);
+  --fg:#eaf5e5;
+  --panel-bg:#16321a;
+  --panel-border:#7cae5a;
+  --heading-color:#c8e6a0;
+  --link-color:#a6e07a;
+  --link-visited:#e0c07a;
+  --link-hover:#ffffff;
+  --accent:#e0c07a;
+  --accent2:#7cae5a;
+  --window-title-bg: linear-gradient(90deg,#3b5c28,#5c8a3a);
+  --window-title-fg:#fff;
+  --marquee-bg:#0a1a0a;
+  --button-face:#3b5c28;
+  --scanline-opacity:0.05;
+  --font-body:Verdana,sans-serif;
+  --font-heading:'Trebuchet MS',sans-serif;
+  --font-mono:'Courier New',monospace;
+}
+[data-theme="forest"] .main-nav a{ color:#eaf5e5; }

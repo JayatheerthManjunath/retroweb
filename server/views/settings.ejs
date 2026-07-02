@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+<div class="admin-topbar"><h2>⚙️ Site Settings</h2></div>
+<% if (typeof saved !== 'undefined' || (typeof query !== 'undefined')) {} %>
+<div class="window">
+  <div class="titlebar">General &amp; Retro Feature Settings</div>
+  <div class="body">
+    <form method="POST" action="/admin/settings" data-loading-label="Saving…">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="grid grid-2">
+        <div><label for="site_title">Site Title</label><input type="text" id="site_title" name="site_title" value="<%= settings.site_title %>"></div>
+        <div><label for="site_tagline">Tagline</label><input type="text" id="site_tagline" name="site_tagline" value="<%= settings.site_tagline %>"></div>
+        <div><label for="active_theme">Active Theme</label>
+          <select id="active_theme" name="active_theme">
+            <% ['crt','win98','space','cyberpunk','forest','ocean'].forEach(function(t){ %>
+              <option value="<%= t %>" <%= settings.active_theme===t?'selected':'' %>><%= t %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div><label for="social_github">GitHub URL</label><input type="text" id="social_github" name="social_github" value="<%= settings.social_github %>"></div>
+        <div style="grid-column:1/-1;"><label for="seo_description">SEO Meta Description</label><textarea id="seo_description" name="seo_description" rows="2"><%= settings.seo_description %></textarea></div>
+      </div>
+
+      <fieldset>
+        <legend>Retro Feature Toggles</legend>
+        <div class="checkbox-row"><input type="checkbox" id="visitor_counter_enabled" name="visitor_counter_enabled" <%= settings.visitor_counter_enabled==='on'?'checked':'' %>><label for="visitor_counter_enabled" style="margin:0;">Visitor Counter</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="webring_enabled" name="webring_enabled" <%= settings.webring_enabled==='on'?'checked':'' %>><label for="webring_enabled" style="margin:0;">Webring Widget</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="maintenance_mode" name="maintenance_mode" <%= settings.maintenance_mode==='on'?'checked':'' %>><label for="maintenance_mode" style="margin:0;">🚧 Maintenance Mode</label></div>
+      </fieldset>
+
+      <button type="submit" class="btn primary">💾 Save Settings</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>

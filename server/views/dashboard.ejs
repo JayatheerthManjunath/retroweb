@@ -1,0 +1,105 @@
+<%- include('partials/header') %>
+<div class="admin-topbar">
+  <h2>🏠 Dashboard Overview</h2>
+</div>
+<% if (welcome) { %><div class="flash success">Welcome back, <%= user.username %>! You're logged in as <%= user.role %>.</div><% } %>
+
+<div class="grid grid-4" style="margin-bottom:16px;">
+  <div class="stat-card"><div class="num"><%= stats.posts %></div><div class="label">TOTAL POSTS</div></div>
+  <div class="stat-card"><div class="num"><%= stats.published %></div><div class="label">PUBLISHED</div></div>
+  <div class="stat-card"><div class="num"><%= stats.drafts %></div><div class="label">DRAFTS</div></div>
+  <div class="stat-card"><div class="num"><%= stats.scheduled %></div><div class="label">SCHEDULED</div></div>
+  <div class="stat-card"><div class="num"><%= stats.pendingComments %></div><div class="label">PENDING COMMENTS</div></div>
+  <div class="stat-card"><div class="num"><%= stats.pendingGuestbook %></div><div class="label">PENDING GUESTBOOK</div></div>
+  <div class="stat-card"><div class="num"><%= stats.mediaCount %></div><div class="label">MEDIA FILES</div></div>
+  <div class="stat-card"><div class="num"><%= stats.users %></div><div class="label">ACTIVE USERS</div></div>
+</div>
+
+<div class="grid grid-2">
+  <div class="window">
+    <div class="titlebar">⚡ Quick Actions</div>
+    <div class="body" style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a class="btn primary" href="/admin/posts/new">✏️ New Post</a>
+      <a class="btn" href="/admin/media">🖼️ Upload Media</a>
+      <a class="btn" href="/admin/comments">💬 Moderate Comments</a>
+      <a class="btn" href="/admin/guestbook">📖 Moderate Guestbook</a>
+      <a class="btn" href="/admin/search">🔎 Rebuild Sitemap/RSS</a>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="titlebar">💾 Storage Usage</div>
+    <div class="body">
+      <table>
+        <tr><td>Uploaded media</td><td><%= storage.uploads %></td></tr>
+        <tr><td>Database file</td><td><%= storage.database %></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="titlebar">📝 Recent Posts</div>
+    <div class="body">
+      <% if (!recentPosts.length) { %><p>No posts yet.</p><% } %>
+      <table>
+        <% recentPosts.forEach(function(p){ %>
+        <tr>
+          <td><a href="/admin/posts/<%= p.id %>/edit"><%= p.title %></a></td>
+          <td><span class="badge <%= p.status %>"><%= p.status %></span></td>
+          <td style="font-family:var(--font-mono);font-size:11px;"><%= p.updated_at %></td>
+        </tr>
+        <% }) %>
+      </table>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="titlebar">📖 Guestbook Awaiting Approval</div>
+    <div class="body">
+      <% if (!pendingGuestbook.length) { %><p>Nothing pending. 🎉</p><% } %>
+      <% pendingGuestbook.forEach(function(g){ %>
+        <p style="font-size:13px;border-bottom:1px dashed #999;padding-bottom:6px;"><strong><%= g.name %></strong>: <%= g.message %></p>
+      <% }) %>
+      <a class="btn" href="/admin/guestbook">Go to Guestbook Moderation →</a>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="titlebar">🕒 Recent Activity</div>
+    <div class="body">
+      <div class="terminal">
+        <% recentActivity.forEach(function(a){ %>
+<%= a.created_at %> [<%= a.event_type %>] <%= a.actor || 'system' %><% if (a.ip_address) { %> from <%= a.ip_address %><% } %><% if (a.detail) { %> — <%= a.detail %><% } %>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="titlebar">🔐 Recent Logins</div>
+    <div class="body">
+      <table>
+        <tr><th>Event</th><th>User</th><th>IP</th><th>When</th></tr>
+        <% recentLogins.forEach(function(l){ %>
+        <tr>
+          <td><span class="badge <%= l.event_type === 'login_success' ? 'approved' : 'rejected' %>"><%= l.event_type %></span></td>
+          <td><%= l.actor || '—' %></td>
+          <td style="font-family:var(--font-mono);font-size:11px;"><%= l.ip_address || '—' %></td>
+          <td style="font-family:var(--font-mono);font-size:11px;"><%= l.created_at %></td>
+        </tr>
+        <% }) %>
+      </table>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="titlebar">🚨 Security Alerts</div>
+    <div class="body">
+      <% if (!securityAlerts.length) { %><p>No recent alerts. All clear.</p><% } %>
+      <% securityAlerts.forEach(function(s){ %>
+        <p style="font-size:12px;font-family:var(--font-mono);"><%= s.created_at %> — <%= s.detail || s.event_type %> (<%= s.ip_address || 'n/a' %>)</p>
+      <% }) %>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

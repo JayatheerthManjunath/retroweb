@@ -1,0 +1,119 @@
+# DEPRECATED: Blog is now rendered dynamically from the database by
+# server/routes/public-content.js (GET /blog/index.html, /blog/posts/:slug.html).
+# This script is kept only for historical reference and is NOT run as part
+# of the build. Manage posts via the admin CMS at /admin/posts instead.
+
+#!/usr/bin/env python3
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from generate import page, write
+
+posts = [
+    dict(
+        slug="post-01", title="Why I Still Use a CRT Monitor in 2026",
+        date="2026-06-02", category="Retro Computing", tags=["hardware","crt","opinion"],
+        readtime="4 min read", words=780,
+        excerpt="Everyone keeps asking why my desk looks like a time capsule from 1998. Here's my full defense of phosphor glow, scanlines, and zero input lag.",
+        body="""
+        <p>Every time someone video-calls me, the first question is the same: <em>"Is that a CRT? Why?"</em> So here's the long answer.</p>
+        <h3>1. Zero input lag</h3>
+        <p>CRTs draw the image as the electron beam scans — there's no frame buffer, no processing pipeline. For fast-paced retro games, this is unbeatable.</p>
+        <h3>2. Native low-res support</h3>
+        <p>Old games were designed for 320x240 or 640x480. On an LCD, this gets blurry-scaled. On a CRT, it just... looks right.</p>
+        <h3>3. The glow</h3>
+        <p>There's a warmth to phosphor that no amount of "retro CRT shader" can replicate. Scanlines aren't a bug, they're a feature.</p>
+        <blockquote>"You don't own a CRT. You maintain a relationship with it." — me, probably</blockquote>
+        <h3>Callout</h3>
+        <div class="win98-window"><div class="win-titlebar"><span>TIP</span></div><div class="win-body">If you're hunting for a CRT, check curbside listings and estate sales before yard sale season ends!</div></div>
+        <pre class="terminal-box"><code>SET DISPLAY=CRT
+MODE 640,480,16
+ECHO Nostalgia loaded successfully.</code></pre>
+        """
+    ),
+    dict(
+        slug="post-02", title="Building a Guestbook with localStorage",
+        date="2026-05-15", category="Programming", tags=["javascript","tutorial","guestbook"],
+        readtime="6 min read", words=1120,
+        excerpt="How I built the guestbook powering this very site — no backend, no database, just vanilla JS and localStorage.",
+        body="""
+        <p>I wanted a classic guestbook without spinning up a server. Here's the trick: <code>localStorage</code> can hold JSON, so I use it as a tiny per-browser database.</p>
+        <pre class="terminal-box"><code>const entries = JSON.parse(localStorage.getItem('guestbook') || '[]');
+entries.unshift({ name, message, date: new Date().toLocaleDateString() });
+localStorage.setItem('guestbook', JSON.stringify(entries));</code></pre>
+        <p>Obviously this means entries only persist on your own browser — for a real multi-user guestbook, you'd want a small backend (or a form service). But for demos, this is perfect.</p>
+        <h3>Spam protection</h3>
+        <p>I added a honeypot field — a hidden input that real users never fill in, but bots often do. If it's filled, we silently drop the submission.</p>
+        <h3>Related Posts</h3>
+        <ul><li><a href="post-01.html">Why I Still Use a CRT Monitor</a></li><li><a href="post-03.html">A Love Letter to Dial-Up Modems</a></li></ul>
+        """
+    ),
+    dict(
+        slug="post-03", title="A Love Letter to Dial-Up Modems",
+        date="2026-04-20", category="Nostalgia", tags=["internet-history","modems","nostalgia"],
+        readtime="3 min read", words=620,
+        excerpt="That sound. You know the one. Here's why the screech of a 56k handshake still gives me chills.",
+        body="""
+        <p>There's a specific sound burned into the brain of anyone who was online before 2003: the modem handshake. A screeching, chirping ritual that meant <em>connection incoming.</em></p>
+        <p>It was slow. It tied up the phone line. Your mom yelled at you for downloading a 2MB MP3 for six hours. And somehow, it was magical.</p>
+        <h3>The waiting was the point</h3>
+        <p>Pages loaded top to bottom, image by image. You had time to read while waiting. The internet felt like a place you visited, not a stream you drowned in.</p>
+        <p>Anyway, I still keep a US Robotics 56k modem on my desk. Not plugged into anything. Just... in case.</p>
+        """
+    ),
+]
+
+def build_post(p, all_posts):
+    idx = all_posts.index(p)
+    prev_p = all_posts[idx-1] if idx > 0 else None
+    next_p = all_posts[idx+1] if idx < len(all_posts)-1 else None
+    nav_links = ""
+    if prev_p:
+        nav_links += f'<a href="{prev_p["slug"]}.html">« {prev_p["title"]}</a>'
+    if next_p:
+        nav_links += f' <span style="float:right;"><a href="{next_p["slug"]}.html">{next_p["title"]} »</a></span>'
+    tags = " ".join(f'<span class="blinkie">#{t}</span>' for t in p["tags"])
+    body = f"""
+    <article class="panel">
+      <h2>{p['title']}</h2>
+      <p style="font-family:var(--font-mono);font-size:12px;opacity:0.85;">
+        📅 {p['date']} · 🗂️ {p['category']} · ⏱️ {p['readtime']} · {p['words']} words
+      </p>
+      <div>{tags}</div>
+      <hr class="pixel-divider">
+      {p['body']}
+      <hr class="pixel-divider">
+      <nav aria-label="Post navigation">{nav_links}</nav>
+    </article>
+    """
+    write(f"blog/posts/{p['slug']}.html", page(p['title'], p['excerpt'], f"blog/posts/{p['slug']}.html", body, root="../../", breadcrumb=f'» <a href="../index.html">Blog</a> » {p["title"]}'))
+
+def build_index():
+    cards = "\n".join(f"""
+    <article class="card">
+      <h3><a href="posts/{p['slug']}.html">{p['title']}</a></h3>
+      <p style="font-family:var(--font-mono);font-size:12px;">📅 {p['date']} · {p['category']} · {p['readtime']}</p>
+      <p>{p['excerpt']}</p>
+      <p><a href="posts/{p['slug']}.html">Read more →</a></p>
+    </article>""" for p in posts)
+    categories = sorted(set(p['category'] for p in posts))
+    cat_list = "\n".join(f"<li>{c}</li>" for c in categories)
+    body = f"""
+    <section class="panel">
+      <h2>📝 Blog</h2>
+      <p>Thoughts on retro computing, programming, and internet nostalgia. Full Markdown support in the source repo, RSS available.</p>
+      <div class="grid grid-2">
+      {cards}
+      </div>
+    </section>
+    <section class="widget">
+      <h3>Categories</h3>
+      <ul>{cat_list}</ul>
+    </section>
+    """
+    write("blog/index.html", page("Blog", "Pixel's blog on retro computing, programming, and internet nostalgia.", "blog/index.html", body, root="../", breadcrumb="» Blog"))
+
+if __name__ == "__main__":
+    for p in posts:
+        build_post(p, posts)
+    build_index()
+    print("Blog built.")

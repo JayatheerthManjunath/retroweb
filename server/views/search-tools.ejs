@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<div class="admin-topbar"><h2>🔎 Search &amp; Feeds</h2></div>
+<% if (result) { %><div class="flash success"><%= result %></div><% } %>
+<div class="window">
+  <div class="titlebar">Regenerate Site Feeds</div>
+  <div class="body" style="display:flex;gap:10px;flex-wrap:wrap;">
+    <form method="POST" action="/admin/search/rebuild-sitemap" data-loading-label="Rebuilding…">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit" class="btn primary">🗺️ Rebuild sitemap.xml</button>
+    </form>
+    <form method="POST" action="/admin/search/rebuild-rss" data-loading-label="Rebuilding…">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit" class="btn primary">📡 Rebuild rss.xml</button>
+    </form>
+  </div>
+  <p style="font-size:12px;margin-top:10px;">These regenerate the static <code>sitemap.xml</code> / <code>rss.xml</code> files at the site root from all <strong>published</strong> posts in the database.</p>
+</div>
+<%- include('partials/footer') %>

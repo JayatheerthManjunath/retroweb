@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<div class="admin-topbar">
+  <h2>📝 Posts</h2>
+  <a class="btn primary" href="/admin/posts/new">+ New Post</a>
+</div>
+<div class="window">
+  <div class="titlebar">All Posts (<%= posts.length %>)</div>
+  <div class="body">
+    <p style="font-size:12px;">Filter: <a href="/admin/posts">All</a> · <a href="/admin/posts?status=draft">Drafts</a> · <a href="/admin/posts?status=scheduled">Scheduled</a> · <a href="/admin/posts?status=published">Published</a> · <a href="/admin/posts/deleted">🗑 Trash</a></p>
+    <table>
+      <tr><th>Title</th><th>Category</th><th>Status</th><th>Updated</th><th>Actions</th></tr>
+      <% posts.forEach(function(p){ %>
+      <tr>
+        <td><%= p.title %></td>
+        <td><%= p.category || '—' %></td>
+        <td><span class="badge <%= p.status %>"><%= p.status %></span></td>
+        <td style="font-family:var(--font-mono);font-size:11px;"><%= p.updated_at %></td>
+        <td style="white-space:nowrap;">
+          <a class="btn" href="/admin/posts/<%= p.id %>/edit">Edit</a>
+          <a class="btn" href="/admin/posts/<%= p.id %>/preview" target="_blank">Preview</a>
+          <form method="POST" action="/admin/posts/<%= p.id %>/duplicate" style="display:inline;">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="btn">Duplicate</button>
+          </form>
+          <form method="POST" action="/admin/posts/<%= p.id %>/delete" style="display:inline;" data-confirm="Move this post to Trash?">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="btn danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>

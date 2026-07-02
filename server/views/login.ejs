@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login ~ RetroCity</title>
+<link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body data-admin-theme="crt">
+<div class="login-shell">
+  <div class="window login-window">
+    <div class="titlebar">🔒 RetroCity Admin — Sign In</div>
+    <div class="body">
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="flash error" role="alert"><%= error %></div>
+      <% } %>
+      <% if (typeof next !== 'undefined' && next && next.includes('welcome=1')) { %>
+        <div class="flash success">Welcome back!</div>
+      <% } %>
+      <form method="POST" action="/admin/login" novalidate data-loading-label="Signing in…" id="login-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="next" value="<%= next %>">
+        <label for="username">Administrator Username</label>
+        <input type="text" id="username" name="username" value="<%= username %>" required autocomplete="username" autofocus>
+
+        <label for="password">Administrator Password</label>
+        <div class="password-wrap">
+          <input type="password" id="password" name="password" required autocomplete="current-password" data-capslock-watch="caps-indicator">
+          <button type="button" data-toggle-password="password" aria-pressed="false">Show</button>
+        </div>
+        <p id="caps-indicator" class="caps-indicator" aria-live="polite"></p>
+
+        <div class="checkbox-row" style="margin:10px 0;">
+          <input type="checkbox" id="remember" name="remember" value="1">
+          <label for="remember" style="margin:0;">Remember me for 30 days</label>
+        </div>
+
+        <button type="submit" class="btn primary" style="width:100%;">Log In →</button>
+      </form>
+      <p style="text-align:center;margin-top:14px;">
+        <a href="mailto:pixel@retrocity.example?subject=Forgot%20Admin%20Password">Forgot password?</a>
+      </p>
+      <p style="font-size:11px;opacity:0.7;text-align:center;">Repeated failed attempts will temporarily lock this account.</p>
+    </div>
+  </div>
+</div>
+<script src="/admin/assets/admin.js"></script>
+</body>
+</html>

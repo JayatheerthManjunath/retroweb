@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><title><%= title %></title>
+<link rel="stylesheet" href="/admin/assets/admin.css"></head>
+<body data-admin-theme="win98">
+<div class="admin-main" style="max-width:800px;margin:0 auto;">
+  <div class="window">
+    <div class="titlebar">👁️ Preview: <%= post.title %> (<%= post.status %>)</div>
+    <div class="body">
+      <h1><%= post.title %></h1>
+      <p style="opacity:0.7;"><em><%= post.excerpt %></em></p>
+      <div><%- post.body_html %></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

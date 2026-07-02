@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>RetroCity Blog</title>
+  <link>https://your-domain.example/blog/index.html</link>
+  <description>Thoughts on retro computing, programming, and internet nostalgia.</description>
+  <item>
+    <title>Test Post From Curl</title>
+    <link>https://your-domain.example/blog/posts/test-post-from-curl.html</link>
+    <guid>https://your-domain.example/blog/posts/test-post-from-curl.html</guid>
+    <pubDate>Thu, 02 Jul 2026 11:40:09 GMT</pubDate>
+    <description>hello</description>
+  </item>
+</channel></rss>

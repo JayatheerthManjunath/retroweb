@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://your-domain.example/index.html</loc></url>
+  <url><loc>https://your-domain.example/about.html</loc></url>
+  <url><loc>https://your-domain.example/blog/index.html</loc></url>
+  <url><loc>https://your-domain.example/projects.html</loc></url>
+  <url><loc>https://your-domain.example/gallery.html</loc></url>
+  <url><loc>https://your-domain.example/guestbook.html</loc></url>
+  <url><loc>https://your-domain.example/links.html</loc></url>
+  <url><loc>https://your-domain.example/downloads.html</loc></url>
+  <url><loc>https://your-domain.example/now.html</loc></url>
+  <url><loc>https://your-domain.example/uses.html</loc></url>
+  <url><loc>https://your-domain.example/faq.html</loc></url>
+  <url><loc>https://your-domain.example/contact.html</loc></url>
+  <url><loc>https://your-domain.example/sitemap.html</loc></url>
+  <url><loc>https://your-domain.example/blog/posts/test-post-from-curl.html</loc></url>
+</urlset>

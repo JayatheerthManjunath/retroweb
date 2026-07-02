@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+<div class="admin-topbar"><h2>🖼️ Media Library</h2></div>
+
+<div class="window">
+  <div class="titlebar">Upload Files</div>
+  <div class="body">
+    <form method="POST" action="/admin/media/upload" enctype="multipart/form-data" data-loading-label="Uploading…">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="folder">Folder</label>
+      <input type="text" id="folder" name="folder" value="<%= folder %>" placeholder="/">
+      <label for="files">Files (images, GIFs, audio, video, PDF, ZIP — max 25MB each)</label>
+      <input type="file" id="files" name="files" multiple>
+      <button type="submit" class="btn primary" style="margin-top:8px;">⬆ Upload</button>
+    </form>
+  </div>
+</div>
+
+<div class="window">
+  <div class="titlebar">Search &amp; Browse</div>
+  <div class="body">
+    <form method="GET" action="/admin/media" style="display:flex;gap:8px;margin-bottom:10px;">
+      <input type="search" name="q" placeholder="Search by filename or alt text…" value="<%= q %>">
+      <button type="submit" class="btn">🔎 Search</button>
+    </form>
+    <p style="font-size:12px;">Folders: <a href="/admin/media?folder=/">/</a> <% folders.forEach(function(f){ %> · <a href="/admin/media?folder=<%= encodeURIComponent(f) %>"><%= f %></a><% }) %></p>
+
+    <form method="POST" action="/admin/media/bulk-delete" data-confirm="Delete all selected files?">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <table id="media-table">
+        <tr><th><input type="checkbox" data-select-all="#media-table"></th><th>Preview</th><th>Name</th><th>Type</th><th>Size</th><th>Alt Text / Caption</th><th>Actions</th></tr>
+        <% media.forEach(function(m){ %>
+        <tr>
+          <td><input type="checkbox" name="ids" value="<%= m.id %>"></td>
+          <td>
+            <% if ((m.mime_type||'').startsWith('image/')) { %>
+              <img src="/uploads/<%= m.filename %>" alt="" style="width:60px;height:45px;object-fit:cover;">
+            <% } else { %>
+              <span style="font-family:var(--font-mono);">📄</span>
+            <% } %>
+          </td>
+          <td><a href="/uploads/<%= m.filename %>" target="_blank"><%= m.original_name %></a></td>
+          <td style="font-size:11px;"><%= m.mime_type %></td>
+          <td style="font-size:11px;"><%= (m.size_bytes/1024).toFixed(1) %> KB</td>
+          <td>
+            <form method="POST" action="/admin/media/<%= m.id %>/metadata" style="display:flex;gap:4px;">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="text" name="alt_text" placeholder="Alt text" value="<%= m.alt_text || '' %>" style="font-size:11px;">
+              <input type="text" name="caption" placeholder="Caption" value="<%= m.caption || '' %>" style="font-size:11px;">
+              <button type="submit" class="btn" style="font-size:11px;">Save</button>
+            </form>
+          </td>
+          <td>
+            <form method="POST" action="/admin/media/<%= m.id %>/delete" data-confirm="Delete this file permanently?">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="btn danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </table>
+      <button type="submit" class="btn danger" style="margin-top:8px;">🗑 Delete Selected</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>

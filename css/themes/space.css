@@ -1,0 +1,30 @@
+/* THEME: SPACE — starfield deep navy/purple with neon accents */
+[data-theme="space"]{
+  --bg:#05001a;
+  --bg-image:
+    radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 40%, #fff, transparent),
+    radial-gradient(2px 2px at 50% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 90%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 85%, #fff, transparent),
+    radial-gradient(1px 1px at 65% 15%, #fff, transparent),
+    linear-gradient(180deg,#05001a,#10003a 60%,#1a0040);
+  --fg:#e0d6ff;
+  --panel-bg:#12002e;
+  --panel-border:#8a2be2;
+  --heading-color:#ff66ff;
+  --link-color:#66ffff;
+  --link-visited:#c299ff;
+  --link-hover:#ffffff;
+  --accent:#ffcc00;
+  --accent2:#ff2ecb;
+  --window-title-bg: linear-gradient(90deg,#3b006e,#8a2be2);
+  --window-title-fg:#fff;
+  --marquee-bg:#0a0020;
+  --button-face:#3b1466;
+  --scanline-opacity:0.08;
+  --font-body:Verdana,sans-serif;
+  --font-heading:'Courier New',monospace;
+  --font-mono:'Lucida Console',monospace;
+}
+[data-theme="space"] .main-nav a{ color:#fff; }

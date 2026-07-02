@@ -1,0 +1,19 @@
+# --- Node / server ---
+server/node_modules/
+server/.env
+server/data/*.db
+server/data/*.db-*
+server/data/sessions.sqlite
+server/data/backups/
+server/uploads/*
+!server/uploads/.gitkeep
+server/npm-debug.log*
+
+# --- Python build cache ---
+_build/__pycache__/
+_build/*.pyc
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+*.swp

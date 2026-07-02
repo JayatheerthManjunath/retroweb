@@ -1,0 +1,27 @@
+/* THEME: CYBERPUNK — hot magenta/cyan grid on black */
+[data-theme="cyberpunk"]{
+  --bg:#0a0014;
+  --bg-image:
+    linear-gradient(rgba(255,0,200,0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.10) 1px, transparent 1px),
+    linear-gradient(180deg,#0a0014,#160026);
+  --fg:#f5f5ff;
+  --panel-bg:#16001f;
+  --panel-border:#ff00d4;
+  --heading-color:#00fff2;
+  --link-color:#ff00d4;
+  --link-visited:#a600ff;
+  --link-hover:#faff00;
+  --accent:#00fff2;
+  --accent2:#ff00d4;
+  --window-title-bg: linear-gradient(90deg,#ff00d4,#00fff2);
+  --window-title-fg:#000;
+  --marquee-bg:#000;
+  --button-face:#2a0033;
+  --scanline-opacity:0.18;
+  --font-body:Verdana,sans-serif;
+  --font-heading:'Courier New',monospace;
+  --font-mono:'Lucida Console',monospace;
+}
+body[data-theme="cyberpunk"]{ background-size: 40px 40px, 40px 40px, cover; }
+[data-theme="cyberpunk"] .main-nav a{ color:#fff; }

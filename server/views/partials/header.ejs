@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title %> ~ RetroCity Admin</title>
+<link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body data-admin-theme="win98">
+<a href="#admin-main" class="skip-link">Skip to main content</a>
+<div class="admin-shell">
+  <nav class="admin-sidebar" aria-label="Admin navigation">
+    <h1>📟 RetroCity<br>Admin</h1>
+    <a href="/admin" class="<%= active === 'dashboard' ? 'active' : '' %>">🏠 Dashboard</a>
+    <a href="/admin/posts" class="<%= active === 'posts' ? 'active' : '' %>">📝 Posts</a>
+    <a href="/admin/media" class="<%= active === 'media' ? 'active' : '' %>">🖼️ Media Library</a>
+    <a href="/admin/comments" class="<%= active === 'comments' ? 'active' : '' %>">💬 Comments</a>
+    <a href="/admin/guestbook" class="<%= active === 'guestbook' ? 'active' : '' %>">📖 Guestbook</a>
+    <a href="/admin/files" class="<%= active === 'files' ? 'active' : '' %>">🗂️ File Manager</a>
+    <a href="/admin/search" class="<%= active === 'search' ? 'active' : '' %>">🔎 Search &amp; Feeds</a>
+    <% if (user && (user.role === 'admin')) { %>
+    <a href="/admin/users" class="<%= active === 'users' ? 'active' : '' %>">👥 Users</a>
+    <a href="/admin/settings" class="<%= active === 'settings' ? 'active' : '' %>">⚙️ Settings</a>
+    <a href="/admin/backups" class="<%= active === 'backups' ? 'active' : '' %>">💾 Backups</a>
+    <% } %>
+    <a href="/index.html" target="_blank">🌐 View Site</a>
+    <div class="role-badge">Logged in: <strong><%= user ? user.username : '' %></strong><br>Role: <span class="badge <%= user ? user.role : '' %>"><%= user ? user.role : '' %></span></div>
+    <label style="font-size:11px;font-family:var(--font-mono);margin-top:8px;">Admin theme:
+      <select data-admin-theme-picker aria-label="Admin dashboard theme">
+        <option value="win98">Windows 98</option>
+        <option value="crt">CRT Terminal</option>
+      </select>
+    </label>
+    <form method="POST" action="/admin/logout" style="margin-top:10px;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit" class="btn danger" style="width:100%;">🚪 Log Out</button>
+    </form>
+  </nav>
+  <main id="admin-main" class="admin-main">

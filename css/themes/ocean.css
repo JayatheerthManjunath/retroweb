@@ -1,0 +1,23 @@
+/* THEME: OCEAN — deep blue/teal aquarium homepage vibe */
+[data-theme="ocean"]{
+  --bg:#001220;
+  --bg-image: radial-gradient(ellipse at bottom, #003355 0%, #001220 70%);
+  --fg:#dff6ff;
+  --panel-bg:#012a40;
+  --panel-border:#33c7e0;
+  --heading-color:#7fe8ff;
+  --link-color:#5be0ff;
+  --link-visited:#8fd7c4;
+  --link-hover:#ffffff;
+  --accent:#ffd166;
+  --accent2:#33c7e0;
+  --window-title-bg: linear-gradient(90deg,#003a5c,#0080a3);
+  --window-title-fg:#fff;
+  --marquee-bg:#00101c;
+  --button-face:#013a52;
+  --scanline-opacity:0.06;
+  --font-body:Verdana,sans-serif;
+  --font-heading:'Trebuchet MS',sans-serif;
+  --font-mono:'Lucida Console',monospace;
+}
+[data-theme="ocean"] .main-nav a{ color:#dff6ff; }
